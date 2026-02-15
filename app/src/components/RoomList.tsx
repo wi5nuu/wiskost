@@ -1,7 +1,15 @@
 import { useState } from "react";
 
+// interface untuk tipe data room
+interface Room {
+  id: number;
+  name: string;
+  type: string;
+  status: string;
+}
+
 export function RoomList() {
-  const [rooms, setRooms] = useState([]);
+  const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -9,9 +17,10 @@ export function RoomList() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/rooms`);
+      // gunakan import.meta.env untuk Vite
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/rooms`);
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-      const data = await res.json();
+      const data: Room[] = await res.json();
       setRooms(data);
     } catch (err) {
       console.error(err);
