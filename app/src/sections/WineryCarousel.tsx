@@ -55,7 +55,7 @@ export function WineryCarousel() {
 
   return (
     <section
-      id="winery"
+      id="location"
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >

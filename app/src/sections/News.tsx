@@ -28,7 +28,7 @@ export function News() {
 
   return (
     <section
-      id="news"
+      id="faq"
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >

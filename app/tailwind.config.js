@@ -78,13 +78,14 @@ module.exports = {
         script: ['Qwitcher Grypen', 'cursive'],
       },
       fontSize: {
-        'display': ['5.5rem', { lineHeight: '1.1' }],
-        'h1': ['4.5rem', { lineHeight: '1.15' }],
-        'h2': ['3.6rem', { lineHeight: '1.2' }],
-        'h3': ['2.5rem', { lineHeight: '1.25' }],
-        'h4': ['2rem', { lineHeight: '1.3' }],
-        'h5': ['1.5rem', { lineHeight: '1.4' }],
-        'h6': ['1.25rem', { lineHeight: '1.5' }],
+        // Fluid responsive sizes: clamp(mobile, fluid, desktop)
+        'display': ['clamp(2.5rem, 8vw, 5.5rem)', { lineHeight: '1.1' }],
+        'h1':      ['clamp(2rem, 6vw, 4.5rem)',   { lineHeight: '1.15' }],
+        'h2':      ['clamp(1.75rem, 5vw, 3.6rem)', { lineHeight: '1.2' }],
+        'h3':      ['clamp(1.5rem, 4vw, 2.5rem)',  { lineHeight: '1.25' }],
+        'h4':      ['clamp(1.25rem, 3vw, 2rem)',   { lineHeight: '1.3' }],
+        'h5':      ['clamp(1.1rem, 2.5vw, 1.5rem)',{ lineHeight: '1.4' }],
+        'h6':      ['clamp(1rem, 2vw, 1.25rem)',   { lineHeight: '1.5' }],
       },
       borderRadius: {
         xl: "calc(var(--radius) + 4px)",

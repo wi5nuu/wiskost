@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Wine, MapPin, Phone, Mail, Instagram, Facebook, Twitter, Youtube, ArrowUp, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { footerConfig } from '../config';
 
 // Icon lookup map for dynamic icon resolution from config strings
@@ -181,7 +182,12 @@ export function Footer() {
             {footerConfig.legalLinks.map((link, index) => (
               <span key={index}>
                 <span className="hidden md:inline">|</span>
-                <button className="hover:text-gold-400 transition-colors ml-2 md:ml-0">{link}</button>
+                <Link
+                  to={link.href}
+                  className="hover:text-gold-400 transition-colors ml-2 md:ml-0"
+                >
+                  {link.name}
+                </Link>
               </span>
             ))}
             {footerConfig.icpText && (

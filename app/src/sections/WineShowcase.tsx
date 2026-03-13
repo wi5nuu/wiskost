@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
-import { Wine, Sparkles, Thermometer, Clock, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bed, Sparkles, Thermometer, Clock, ArrowRight, ChevronLeft, ChevronRight, Wind, Wifi, Droplets, Shield } from 'lucide-react';
 import { wineShowcaseConfig } from '../config';
 
 // Icon lookup map for dynamic icon resolution from config strings
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Wine, Sparkles, Thermometer, Clock,
+  Wind, Wifi, Droplets, Shield, Sparkles, Thermometer, Clock, Bed
 };
 
-export function WineShowcase() {
+export function RoomShowcase() {
   // Null check: if config is empty, render nothing
   if (!wineShowcaseConfig.mainTitle || wineShowcaseConfig.wines.length === 0) return null;
 
@@ -42,7 +42,7 @@ export function WineShowcase() {
 
   return (
     <section
-      id="wines"
+      id="featured-rooms"
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >
@@ -186,7 +186,7 @@ export function WineShowcase() {
           <div className="slide-in-right lg:col-span-2 order-3">
             <div className="space-y-6">
               {features.map((feature) => {
-                const IconComponent = iconMap[feature.icon] || Wine;
+                const IconComponent = iconMap[feature.icon] || Bed;
                 return (
                   <div
                     key={feature.title}

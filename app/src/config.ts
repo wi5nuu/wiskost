@@ -751,7 +751,7 @@ export interface FooterConfig {
   newsletterErrorText: string;
   newsletterEndpoint: string;
   copyrightText: string;
-  legalLinks: string[];
+  legalLinks: { name: string; href: string }[];
   icpText?: string;
   backToTopText: string;
   ageVerificationText?: string;
@@ -798,7 +798,10 @@ export const footerConfig: FooterConfig = {
   newsletterErrorText: "Terjadi kesalahan. Silakan coba lagi.",
   newsletterEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
   copyrightText: "© 2024 WISKOST. All rights reserved.",
-  legalLinks: ["Kebijakan Privasi", "Syarat & Ketentuan"],
+  legalLinks: [
+    { name: "Kebijakan Privasi", href: "/privacy-policy" },
+    { name: "Syarat & Ketentuan", href: "/terms-conditions" },
+  ],
   icpText: "",
   backToTopText: "Kembali ke Atas",
   ageVerificationText: "",

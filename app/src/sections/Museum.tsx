@@ -36,7 +36,7 @@ export function Museum() {
 
   return (
     <section
-      id="museum"
+      id="facilities"
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >
